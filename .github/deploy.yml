@@ -1,0 +1,24 @@
+name: Process MF4 and Deploy
+on:
+  push:
+    paths:
+      - 'data/**.mf4' # Si attiva solo se carichi file .mf4
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker Image
+        run: docker build -t mf4-processor .
+
+      - name: Run Processing
+        run: docker run -v ${{ github.workspace }}/web:/app/web mf4-processor
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web
