@@ -2,20 +2,14 @@ name: Process MF4 and Deploy
 on:
   push:
     paths:
-      - 'data/**.mf4' # L'Action parte SOLO se carichi o modifichi un file .mf4 in data/
-  
-      permissions:
-  contents: write    # Permette di creare il branch gh-pages
-  pages: write       # Permette di gestire GitHub Pages
-  id-token: write    # Necessario per la sicurezza del deployment
+      - 'data/**.mf4'
+  workflow_dispatch:
 
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
