@@ -1,6 +1,6 @@
 FROM python:3.9-slim
 
-# Installazione dipendenze di sistema
+# Installazione dipendenze di sistema per asammdf
 RUN apt-get update && apt-get install -y \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
@@ -11,7 +11,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .bvcc.  
+# Copia tutto il progetto
+COPY . .
 
-# Comando di default
+# Esegue lo script
 CMD ["python", "scripts/process_mf4.py"]

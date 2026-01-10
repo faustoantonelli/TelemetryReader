@@ -2,23 +2,26 @@ name: Process MF4 and Deploy
 on:
   push:
     paths:
-      - 'data/**.mf4' # Si attiva solo se carichi file .mf4
+      - 'data/**.mf4' # L'Action parte SOLO se carichi o modifichi un file .mf4 in data/
+  workflow_dispatch: # Questo ti permette di farla partire a mano dal sito
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Build Docker Image
         run: docker build -t mf4-processor .
 
       - name: Run Processing
-        run: docker run -v ${{ github.workspace }}/web:/app/web mf4-processor
+        run: |
+          mkdir -p web
+          docker run -v ${{ github.workspace }}/web:/app/web mf4-processor
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./web
