@@ -1,8 +1,8 @@
 name: Process MF4 and Deploy
 on:
   push:
-    paths:
-      - 'data/**.mf4'
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
